@@ -82,3 +82,10 @@ The orchestrator must be able to pause a run when a dependency requires requeste
 The requester receives an in-app dashboard notification and an additional email alert. The dashboard task is the canonical interaction surface; email should direct the requester back to the authenticated task view. Completing the task records the response and allows Jarvis to resume the dependent work according to policy. Notification delivery must never be interpreted as approval.
 
 Consequential external actions remain behind explicit approval gates. AgentOS must pause before publishing, sending messages, spending money, deleting data, changing access, or other policy-defined high-impact actions. A human task/notification service therefore needs durable state, retry-safe delivery, deduplication, and an audit trail. Detailed provider and delivery choices remain open.
+
+
+## Approved development toolchain
+
+The owner approved a code-first development workflow: Figma for UI/UX design, GitHub as the authoritative source for application code, Claude as primary implementer, Copilot for regular QA, and DeepSeek for independent critical reviews. Grok Build may be used for bounded prototypes, but is not the canonical codebase. ZIP handoffs are not the normal development loop. Wix is not the primary application platform.
+
+The hosting/preview provider remains undecided. Vercel is only a candidate and must not be treated as selected. Validate framework fit, authentication, persistence, data region, security, export/backup, current free-tier terms, and ongoing costs before selecting production infrastructure. See [development-toolchain.md](development-toolchain.md) for the detailed workflow and constraints.
