@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+<rect width="1200" height="420" rx="28" fill="#111827"/>
+<g transform="translate(90 70)">
+  <path d="M0 0H120C190 0 224 40 224 92C224 130 205 158 174 174C218 188 244 222 244 270C244 334 195 370 126 370H0Z" fill="#7894BC"/>
+  <path d="M66 66V304H126C160 304 179 289 179 263C179 238 160 222 126 222H66V162H118C146 162 160 148 160 125C160 102 145 88 118 88H66Z" fill="#111827"/>
+  <path d="M66 162L145 222H66Z" fill="#202B3C"/>
+</g>
+<text x="400" y="235" fill="#E5E7EB" font-family="Inter,Arial,sans-serif" font-size="94" font-weight="600" letter-spacing="-3">BetterLabs</text>
+<text x="407" y="300" fill="#9AAAC0" font-family="Inter,Arial,sans-serif" font-size="25" letter-spacing="8">THINK. BUILD. IMPROVE.</text>
+</svg>
