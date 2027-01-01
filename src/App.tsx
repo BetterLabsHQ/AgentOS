@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, Check, ChevronRight, CircleHelp, ClipboardCheck, FileText, ShieldCheck, Sparkles } from "lucide-react";
-import { createRevision, mockRoastMe, type Answers, type Proposal, type ProposalVersion } from "./roastme";
+import { approveCurrentProposal, createRevision, mockRoastMe, type Answers, type Proposal, type ProposalVersion } from "./roastme";
 
 const initialRequest = "Create a modern, responsive website for a small business.";
 const fields: { key: keyof Proposal; label: string; description: string }[] = [
@@ -51,8 +51,8 @@ export default function App() {
   }
 
   function approve() {
-    if (!activeVersion) return;
-    setVersions(current => current.map(item => ({ ...item, proposal: item.version === activeVersion.version ? proposal! : item.proposal, approved: item.version === activeVersion.version })));
+    if (!proposal) return;
+    setVersions(approveCurrentProposal(versions, proposal));
     setStage("approved");
     setNotice("Proposal approved. This demo does not start execution or contact external services.");
   }

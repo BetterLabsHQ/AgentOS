@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { approveProposal, canHandOff, createRevision, mockRoastMe, type Proposal } from "./roastme";
+import { approveCurrentProposal, approveProposal, canHandOff, createRevision, mockRoastMe, type Proposal } from "./roastme";
 
 const proposal: Proposal = {
   objective: "Objective", scope: "Scope", deliverables: "Deliverables",
@@ -31,6 +31,30 @@ describe("proposal approval gate", () => {
   it("rejects approval of an unknown version", () => {
     expect(() => approveProposal([], 9)).toThrow("Proposal version not found.");
   });
+
+  it("creates and approves a new version when the editor has unsaved changes", () => {
+    const edited = { ...proposal, objective: "Edited objective" };
+    const result = approveCurrentProposal([{ version: 1, proposal, approved: false }], edited);
+    expect(result).toHaveLength(2);
+    expect(result[0]).toMatchObject({ version: 1, proposal, approved: false });
+    expect(result[1]).toMatchObject({ version: 2, proposal: edited, approved: true });
+    expect(canHandOff(result)).toBe(true);
+  });
+
+  it("approves the latest saved version without creating a duplicate when unchanged", () => {
+    const result = approveCurrentProposal([{ version: 1, proposal, approved: false }], { ...proposal });
+    expect(result).toHaveLength(1);
+    expect(result[0]).toMatchObject({ version: 1, proposal, approved: true });
+  });
+
+  it("does not mutate the previously saved proposal object", () => {
+    const saved = { ...proposal };
+    const edited = { ...proposal, scope: "Expanded scope" };
+    const result = approveCurrentProposal([{ version: 1, proposal: saved, approved: false }], edited);
+    expect(result[0].proposal).toEqual(proposal);
+    expect(result[0].proposal).not.toBe(edited);
+  });
+
 });
 
 describe("mock RoastMe intake", () => {
