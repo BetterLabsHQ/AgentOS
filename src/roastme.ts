@@ -32,13 +32,34 @@ export const intakeQuestions = [
   { id: "brand", label: "Is there an existing brand direction?", hint: "Mention colours, logo, style, or say not decided." }
 ];
 
+/** Conservative signals: vague phrases such as "small business" must not count as a known business type. */
+const suppliedDetailSignals: Record<string, RegExp> = {
+  business: /\b(bakery|cafe|coffee shop|restaurant|consultancy|consulting firm|local shop|retail store|salon|gym|studio|agency|law firm|dentist|clinic|plumber|electrician|photographer)\b|\bbusiness type\s*[:=]/i,
+  audience: /\b(target audience|target customers|audience\s*[:=]|customers\s*[:=]|customer group)\b/i,
+  goal: /\b(primary goal|website goal|goal\s*[:=]|purpose\s*[:=]|enquiries|bookings|appointments|online sales|sell products|generate leads)\b/i,
+  pages: /\b(pages?\s*[:=]|homepage|home page|about us|services page|contact page|portfolio page|landing page)\b/i,
+  brand: /\b(brand direction|brand identity|logo|visual style|colour palette|color palette|brand colours|brand colors)\b/i
+};
+
 export const mockRoastMe: RoastMeAdapter = {
   analyse(request) {
-    const questions = intakeQuestions.filter(q => !request.toLowerCase().includes(q.id));
+    const questions = intakeQuestions.filter(question =>
+      !suppliedDetailSignals[question.id].test(request)
+    );
+    const missingLabels: Record<string, string> = {
+      business: "Business type and offer are not defined.",
+      audience: "Target audience is not defined.",
+      goal: "Primary website goal is not defined.",
+      pages: "Required pages and features are not defined.",
+      brand: "Brand direction is not defined."
+    };
     return {
       understoodGoal: "Create a modern, responsive website that communicates the business clearly and helps visitors take a useful next step.",
-      gaps: ["Business type and offer are unknown.", "Target audience and primary conversion goal are not defined.", "Required pages, content ownership, and brand direction are unspecified."],
-      risks: ["A design could look polished but fail to support the actual business goal.", "Scope and acceptance criteria cannot be estimated reliably until key details are confirmed."],
+      gaps: questions.map(question => missingLabels[question.id]),
+      risks: [
+        "A design could look polished but fail to support the actual business goal.",
+        "Scope and acceptance criteria cannot be estimated reliably until key details are confirmed."
+      ],
       questions
     };
   },
