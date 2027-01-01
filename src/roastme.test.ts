@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { approveProposal, canHandOff, createRevision, type Proposal } from "./roastme";
+import { approveProposal, canHandOff, createRevision, mockRoastMe, type Proposal } from "./roastme";
 
 const proposal: Proposal = {
   objective: "Objective", scope: "Scope", deliverables: "Deliverables",
@@ -30,5 +30,25 @@ describe("proposal approval gate", () => {
 
   it("rejects approval of an unknown version", () => {
     expect(() => approveProposal([], 9)).toThrow("Proposal version not found.");
+  });
+});
+
+describe("mock RoastMe intake", () => {
+  it("does not mistake the phrase 'small business' for a specified business type", () => {
+    const result = mockRoastMe.analyse("Create a modern, responsive website for a small business.");
+    expect(result.questions.map(question => question.id)).toContain("business");
+  });
+
+  it("does not ask for details that are explicitly supplied", () => {
+    const result = mockRoastMe.analyse(
+      "Business type: bakery. Target audience: local families. Primary goal: generate leads. Pages: Home, About us, Contact. Brand direction: existing logo and colours."
+    );
+    expect(result.questions).toHaveLength(0);
+    expect(result.gaps).toHaveLength(0);
+  });
+
+  it("asks only for details not detected in the request", () => {
+    const result = mockRoastMe.analyse("Business type: bakery. Primary goal: online sales.");
+    expect(result.questions.map(question => question.id)).toEqual(["audience", "pages", "brand"]);
   });
 });
