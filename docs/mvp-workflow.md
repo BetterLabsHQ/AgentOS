@@ -55,3 +55,26 @@ Do not attempt to deliver every possible all-in-one workflow in the first MVP. K
 - Detailed execution policies, retry limits, and approval thresholds.
 
 These open items are not implied to be decided by the all-in-one direction.
+
+
+## Universal work-order direction and human-in-the-loop tasks (owner-confirmed, 2027-01-01)
+
+The first MVP workflow is intended to accept **general work orders across domains**, rather than being limited to software development, project management, or research alone. Jarvis should route each approved work order to the capabilities and specialist agents that fit its requirements.
+
+This is a broad intake and orchestration direction, not a claim that every domain or integration is already implemented. The first release must still be delivered as a controlled vertical slice with a clearly stated set of supported capabilities; unsupported work must be identified rather than silently accepted as executable.
+
+### Human tasks and notifications
+
+- AgentOS should perform digital work itself when it has the required capability and permissions.
+- When progress depends on an action only the requester can perform (for example, supplying missing information, choosing an option, connecting an account, or approving a consequential action), AgentOS creates a clear human task and pauses the dependent work.
+- The requester is notified in both places: an in-app notification/task in the AgentOS dashboard and an additional email notification.
+- The dashboard is the canonical place to inspect the request, context, status, and complete the action. Email alerts the requester and links back to the relevant dashboard task.
+- Once the required action is completed, AgentOS records the response and resumes only the work that was waiting on it.
+- Consequential actions such as publishing, sending external messages, spending money, deleting data, or changing access require explicit approval; notification alone is never approval.
+- AgentOS must not treat silence, email delivery, or an expired notification as consent.
+
+### Newly confirmed owner decisions
+
+- The first MVP workflow should accept general work orders across work domains and route them to suitable agent capabilities.
+- Human participation may be required during execution; AgentOS should surface these as actionable tasks rather than expecting the requester to monitor the process continuously.
+- Human-action notifications must appear in the AgentOS dashboard and also be sent by email.
