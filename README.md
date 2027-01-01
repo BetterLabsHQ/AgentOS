@@ -35,3 +35,8 @@ The AI systems BetterLabs uses to develop AgentOS are documented separately from
 Early project scaffold. No production agent runtime, authentication, database, marketplace, or deployment is implemented yet.
 
 See [docs/development-toolchain.md](docs/development-toolchain.md) for the owner-approved code-first development workflow and tool responsibilities. See [docs/architecture.md](docs/architecture.md), [agents/jarvis/AGENT.md](agents/jarvis/AGENT.md), [agents/roastme/AGENT.md](agents/roastme/AGENT.md), [docs/plugin-system.md](docs/plugin-system.md), and [docs/ai-development-team.md](docs/ai-development-team.md).
+
+
+## MVP technology direction
+
+The owner approved Cloudflare as the technical foundation to pursue for the first MVP. The proposed stack is React + Vite + TypeScript, Hono on Cloudflare Workers, Cloudflare Workflows, D1, and Better Auth subject to validation. R2 is optional. This remains a technology direction to validate, not an implemented or production-ready stack. The strict €0 cash-budget constraint applies; no paid services or trials are authorized. See [docs/technology-stack.md](docs/technology-stack.md).
