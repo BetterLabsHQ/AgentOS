@@ -9,55 +9,17 @@ on:
       - docs/roastme-first-mvp-workflow
       - main
 
+permissions:
+  contents: read
+
 jobs:
-  bootstrap-lockfile:
-    name: Generate and commit npm lockfile
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/chore/npm-lockfile-ci') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Check out target branch
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}
-          persist-credentials: true
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Generate lockfile with npm
-        run: npm install --package-lock-only --ignore-scripts
-
-      - name: Commit lockfile to branch
-        env:
-          HEAD_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}
-        run: |
-          if [ -f package-lock.json ] && [ -n "$(git status --porcelain -- package-lock.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            git commit -m "chore: add reproducible npm lockfile [skip ci]"
-            git push origin "HEAD:$HEAD_REF"
-          else
-            echo "No package-lock.json change to commit."
-          fi
-
   verify:
     name: Tests, audit and production build
-    needs: bootstrap-lockfile
-    if: always() && needs.bootstrap-lockfile.result != 'failure' && needs.bootstrap-lockfile.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
