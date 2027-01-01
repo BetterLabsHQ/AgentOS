@@ -73,3 +73,12 @@ The agent runtime is expected to use a durable agent framework; Vercel eve is a 
 ## Not implemented yet
 
 This document records intended architecture only. Authentication, persistence, agent execution, plugin sandboxing, billing, and production security controls remain unimplemented and require design and testing.
+
+
+## Human tasks and requester notifications
+
+The orchestrator must be able to pause a run when a dependency requires requester action. It creates a durable, workspace-scoped human task linked to the run, the approved work proposal, and the blocking dependency. The task records the required action, why it is needed, the expected response, status, and completion evidence.
+
+The requester receives an in-app dashboard notification and an additional email alert. The dashboard task is the canonical interaction surface; email should direct the requester back to the authenticated task view. Completing the task records the response and allows Jarvis to resume the dependent work according to policy. Notification delivery must never be interpreted as approval.
+
+Consequential external actions remain behind explicit approval gates. AgentOS must pause before publishing, sending messages, spending money, deleting data, changing access, or other policy-defined high-impact actions. A human task/notification service therefore needs durable state, retry-safe delivery, deduplication, and an audit trail. Detailed provider and delivery choices remain open.
