@@ -22,8 +22,12 @@ AgentOS is a browser-based workspace for assembling, coordinating, and supervisi
 
 The first milestone is an architecture and working vertical slice: a user submits a task, Jarvis creates a plan, specialist agents receive scoped tasks, RoastMe reviews the results, and Jarvis returns a report with approval requests where needed.
 
+## BetterLabs AIvengers — Development Team
+
+The AI systems BetterLabs uses to develop AgentOS are documented separately from the product's runtime agents. See [docs/ai-development-team.md](docs/ai-development-team.md) for the confirmed six-member team, role profiles, responsibilities, boundaries, and handoff rules.
+
 ## Status
 
 Early project scaffold. No production agent runtime, authentication, database, marketplace, or deployment is implemented yet.
 
-See [docs/architecture.md](docs/architecture.md), [agents/jarvis/AGENT.md](agents/jarvis/AGENT.md), [agents/roastme/AGENT.md](agents/roastme/AGENT.md), and [docs/plugin-system.md](docs/plugin-system.md).
+See [docs/architecture.md](docs/architecture.md), [agents/jarvis/AGENT.md](agents/jarvis/AGENT.md), [agents/roastme/AGENT.md](agents/roastme/AGENT.md), [docs/plugin-system.md](docs/plugin-system.md), and [docs/ai-development-team.md](docs/ai-development-team.md).
