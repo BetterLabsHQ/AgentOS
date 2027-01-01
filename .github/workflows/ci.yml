@@ -3,7 +3,7 @@ name: AgentOS CI
 on:
   push:
     branches:
-      - ci/roastme-mvp-verification
+      - security/npm-audit-diagnostics
   pull_request:
     branches:
       - docs/roastme-first-mvp-workflow
@@ -28,6 +28,27 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Report dependency audit findings
+        run: |
+          npm ls vitest @vitest/mocker tinypool || true
+          npm audit --json > npm-audit.json || true
+          node --input-type=commonjs -e '
+            const audit = require("./npm-audit.json");
+            console.log("Audit summary:", JSON.stringify(audit.metadata?.vulnerabilities ?? {}, null, 2));
+            for (const [name, item] of Object.entries(audit.vulnerabilities ?? {})) {
+              console.log(JSON.stringify({
+                package: name,
+                severity: item.severity,
+                direct: item.isDirect,
+                range: item.range,
+                fixAvailable: item.fixAvailable,
+                via: item.via.map(v => typeof v === "string" ? v : {
+                  name: v.name, title: v.title, range: v.range, url: v.url
+                })
+              }));
+            }
+          '
 
       - name: Run automated tests
         run: npm test
