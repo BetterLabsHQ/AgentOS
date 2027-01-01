@@ -11,7 +11,7 @@ AgentOS is a browser-based workspace for assembling, coordinating, and supervisi
 
 ## Product principles
 
-1. Human authority over consequential actions and explicit approval before task execution.
+1. Human authority over consequential actions, explicit approval before task execution, and actionable human-in-the-loop tasks.
 2. Least-privilege permissions for agents and plugins.
 3. Transparent task ownership, status, evidence, and decisions.
 4. Provider- and model-independent agent interfaces where practical.
@@ -22,9 +22,9 @@ AgentOS is a browser-based workspace for assembling, coordinating, and supervisi
 
 The long-term direction is an all-in-one workspace for developers, small teams, and start-ups, supporting software development, project management, research, and analysis.
 
-The first vertical slice follows this order: user submits a task → RoastMe analyses and clarifies it → RoastMe creates an improved work proposal → developer edits or explicitly approves → Jarvis plans → specialist agents execute → QA/Review → traceable result.
+The first MVP workflow accepts general work orders across domains and routes approved work to suitable capabilities. The flow is: user submits a task → RoastMe analyses and clarifies it → RoastMe creates an improved work proposal → developer edits or explicitly approves → Jarvis plans → specialist agents execute → human tasks/approval gates when needed (dashboard + email notifications) → QA/Review → traceable result.
 
-The developer's explicit approval is required before Jarvis begins execution. See [docs/mvp-workflow.md](docs/mvp-workflow.md) for the owner-confirmed workflow and open MVP questions.
+The developer's explicit approval is required before Jarvis begins execution. See [docs/mvp-workflow.md](docs/mvp-workflow.md) for the owner-confirmed workflow, human-task notifications, and open MVP questions.
 
 ## BetterLabs AIvengers — Development Team
 
