@@ -34,4 +34,4 @@ The AI systems BetterLabs uses to develop AgentOS are documented separately from
 
 Early project scaffold. No production agent runtime, authentication, database, marketplace, or deployment is implemented yet.
 
-See [docs/architecture.md](docs/architecture.md), [agents/jarvis/AGENT.md](agents/jarvis/AGENT.md), [agents/roastme/AGENT.md](agents/roastme/AGENT.md), [docs/plugin-system.md](docs/plugin-system.md), and [docs/ai-development-team.md](docs/ai-development-team.md).
+See [docs/development-toolchain.md](docs/development-toolchain.md) for the owner-approved code-first development workflow and tool responsibilities. See [docs/architecture.md](docs/architecture.md), [agents/jarvis/AGENT.md](agents/jarvis/AGENT.md), [agents/roastme/AGENT.md](agents/roastme/AGENT.md), [docs/plugin-system.md](docs/plugin-system.md), and [docs/ai-development-team.md](docs/ai-development-team.md).
