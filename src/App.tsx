@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, Check, ChevronRight, CircleHelp, ClipboardCheck, FileText, ShieldCheck, Sparkles } from "lucide-react";
-import { canHandOff, createRevision, mockRoastMe, type Answers, type Proposal, type ProposalVersion } from "./roastme";
+import { createRevision, mockRoastMe, type Answers, type Proposal } from "./roastme";
 
 const initialRequest = "Create a modern, responsive website for a small business.";
 const fields: { key: keyof Proposal; label: string; description: string }[] = [
@@ -23,7 +23,6 @@ export default function App() {
   const [versions, setVersions] = useState<ProposalVersion[]>([]);
   const [notice, setNotice] = useState("");
   const intake = useMemo(() => mockRoastMe.analyse(request), [request]);
-  const approved = canHandOff(versions);
   const activeVersion = versions[versions.length - 1];
 
   function analyse() {
