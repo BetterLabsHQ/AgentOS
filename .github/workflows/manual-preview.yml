@@ -1,0 +1,78 @@
+name: AgentOS Manual Preview
+
+on:
+  push:
+    branches:
+      - feat/agentos-manual-pages-preview
+  workflow_dispatch:
+    inputs:
+      source_branch:
+        description: Branch to build for the preview
+        required: true
+        type: choice
+        options:
+          - docs/roastme-first-mvp-workflow
+      confirm_publication:
+        description: I explicitly approve publishing this build publicly on GitHub Pages
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agentos-pages-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test and build preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out AgentOS source
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.source_branch || 'docs/roastme-first-mvp-workflow' }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run automated tests
+        run: npm test
+
+      - name: Build for the GitHub Pages project path
+        run: npm run build -- --base=/AgentOS/
+
+      - name: Configure GitHub Pages
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_publication }}
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_publication }}
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    name: Publish approved preview
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_publication }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
