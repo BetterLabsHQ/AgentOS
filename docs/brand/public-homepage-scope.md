@@ -64,3 +64,18 @@ This decision defines the scope of the marketing homepage. It does not define th
 - Treat the supplied video as inspiration for interaction patterns, not as a request to copy its exact designs or assets.
 
 GitHub source: [docs/brand/public-homepage-scope.md](https://github.com/BetterLabsHQ/AgentOS/blob/main/docs/brand/public-homepage-scope.md)
+
+
+## Hosting decision — public BetterLabs homepage
+
+**Status:** Owner-approved initial hosting decision, 2027-01-01.
+
+- The public-facing BetterLabs / AgentHQ marketing homepage will initially be published with **GitHub Pages**.
+- GitHub remains the central repository and source of truth for the website source code.
+- ChatGPT contributes directly to the development workflow: architecture, layout and component implementation, animations, code changes, and code reviews. A website builder such as Emergent is not a required part of this plan and has not been selected as the mandatory implementation platform.
+- Expected initial public URL format: `https://<GitHub-owner>.github.io/`. The exact URL depends on the final repository / account configuration and must be verified when Pages is enabled.
+- A custom domain may be connected later, once selected and configured.
+- GitHub Pages is intended for the static marketing homepage. It does not itself provide a backend or database.
+- The AgentHQ application is kept technically separate. If it requires backend services, authentication, databases, or server-side AI integrations, its hosting architecture will be selected separately.
+
+This records the initial hosting decision; it does not claim that GitHub Pages has already been enabled or that the website is published.
