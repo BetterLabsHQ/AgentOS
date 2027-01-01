@@ -4,39 +4,56 @@
 
 AgentOS is a browser-based workspace for assembling, coordinating, and supervising teams of AI agents. Its core is a multi-agent runtime with explicit human control, shared project context, task handoffs, and an extensible plugin system.
 
-## Core agents
+## Current MVP demo
 
-- **Jarvis — AI Coordinator:** after the user approves RoastMe's improved work proposal, turns the approved request into a plan, delegates tasks to suitable agents, tracks execution, and presents consolidated results. Jarvis must respect workspace permissions and approval gates.
-- **RoastMe — Intake Analyst and Critical Reviewer:** analyses requests before execution, asks targeted clarification questions when material information is missing, creates an improved work proposal for developer approval, and reviews important plans and outputs. RoastMe is an evaluator and proposal improver, not an unrestricted executor.
+The first implementation slice is a **local, deterministic RoastMe intake and proposal demo**:
+
+1. Submit a work order.
+2. Review RoastMe's mock intake analysis and answer targeted clarification questions.
+3. Review and edit the structured work proposal.
+4. Save revisions and explicitly approve a proposal version.
+5. See a ready-for-handoff state.
+
+The demo does not call an LLM, execute agents, persist data remotely, authenticate users, or perform external actions. Approval only records the local demo state; it does not start Jarvis.
+
+## Run locally
+
+Requirements: Node.js 20+ and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
+Run the automated workflow tests:
+
+```bash
+npm test
+npm run build
+```
+
+## Technology direction
+
+The owner-approved direction is React + Vite + TypeScript, with Hono on Cloudflare Workers, Cloudflare Workflows, D1, and Better Auth subject to validation. This initial UI slice intentionally avoids platform-specific services and paid or metered model APIs. No paid resources or trials are authorised.
 
 ## Product principles
 
-1. Human authority over consequential actions, explicit approval before task execution, and actionable human-in-the-loop tasks.
-2. Least-privilege permissions for agents and plugins.
-3. Transparent task ownership, status, evidence, and decisions.
-4. Provider- and model-independent agent interfaces where practical.
-5. Official BetterLabs plugins first; a reviewed community marketplace later.
-6. Reproducible, auditable workflows rather than opaque agent activity.
+- Human authority over consequential actions and explicit approval before execution.
+- Least-privilege permissions for agents and plugins.
+- Transparent task ownership, status, evidence, and decisions.
+- Provider- and model-independent agent interfaces where practical.
+- Official BetterLabs plugins first; a reviewed community marketplace later.
 
-## Product direction and MVP
+## Project documentation
 
-The long-term direction is an all-in-one workspace for developers, small teams, and start-ups, supporting software development, project management, research, and analysis.
-
-The first MVP workflow accepts general work orders across domains and routes approved work to suitable capabilities. The flow is: user submits a task → RoastMe analyses and clarifies it → RoastMe creates an improved work proposal → developer edits or explicitly approves → Jarvis plans → specialist agents execute → human tasks/approval gates when needed (dashboard + email notifications) → QA/Review → traceable result.
-
-The developer's explicit approval is required before Jarvis begins execution. See [docs/mvp-workflow.md](docs/mvp-workflow.md) for the owner-confirmed workflow, human-task notifications, and open MVP questions.
-
-## BetterLabs AIvengers — Development Team
-
-The AI systems BetterLabs uses to develop AgentOS are documented separately from the product's runtime agents. See [docs/ai-development-team.md](docs/ai-development-team.md) for the confirmed six-member team, role profiles, responsibilities, boundaries, and handoff rules.
+- [MVP workflow](docs/mvp-workflow.md)
+- [Architecture](docs/architecture.md)
+- [Development toolchain](docs/development-toolchain.md)
+- [Technology stack](docs/technology-stack.md)
+- [AI development team](docs/ai-development-team.md)
 
 ## Status
 
-Early project scaffold. No production agent runtime, authentication, database, marketplace, or deployment is implemented yet.
-
-See [docs/development-toolchain.md](docs/development-toolchain.md) for the owner-approved code-first development workflow and tool responsibilities. See [docs/architecture.md](docs/architecture.md), [agents/jarvis/AGENT.md](agents/jarvis/AGENT.md), [agents/roastme/AGENT.md](agents/roastme/AGENT.md), [docs/plugin-system.md](docs/plugin-system.md), and [docs/ai-development-team.md](docs/ai-development-team.md).
-
-
-## MVP technology direction
-
-The owner approved Cloudflare as the technical foundation to pursue for the first MVP. The proposed stack is React + Vite + TypeScript, Hono on Cloudflare Workers, Cloudflare Workflows, D1, and Better Auth subject to validation. R2 is optional. This remains a technology direction to validate, not an implemented or production-ready stack. The strict €0 cash-budget constraint applies; no paid services or trials are authorized. See [docs/technology-stack.md](docs/technology-stack.md).
+This is an early prototype, not a production AgentOS runtime. Authentication, durable persistence, multi-user isolation, real model integrations, Jarvis orchestration, plugin execution, and deployment remain out of scope for this slice.
