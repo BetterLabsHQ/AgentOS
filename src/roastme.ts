@@ -94,3 +94,15 @@ export function createRevision(versions: ProposalVersion[], proposal: Proposal):
 export function canHandOff(versions: ProposalVersion[]): boolean {
   return versions.some(item => item.approved);
 }
+
+
+/** Approves current editor contents without overwriting an existing version. */
+export function approveCurrentProposal(versions: ProposalVersion[], currentProposal: Proposal): ProposalVersion[] {
+  if (versions.length === 0) throw new Error("No proposal version exists.");
+  const latest = versions.reduce((a, b) => a.version > b.version ? a : b);
+  const sameContent = (Object.keys(currentProposal) as (keyof Proposal)[])
+    .every(key => currentProposal[key] === latest.proposal[key]);
+  const nextVersions = sameContent ? versions : createRevision(versions, currentProposal);
+  const versionToApprove = sameContent ? latest.version : Math.max(...nextVersions.map(item => item.version));
+  return approveProposal(nextVersions, versionToApprove);
+}
