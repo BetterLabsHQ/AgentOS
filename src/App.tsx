@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, Check, ChevronRight, CircleHelp, ClipboardCheck, FileText, ShieldCheck, Sparkles } from "lucide-react";
-import { createRevision, mockRoastMe, type Answers, type Proposal } from "./roastme";
+import { createRevision, mockRoastMe, type Answers, type Proposal, type ProposalVersion } from "./roastme";
 
 const initialRequest = "Create a modern, responsive website for a small business.";
 const fields: { key: keyof Proposal; label: string; description: string }[] = [
