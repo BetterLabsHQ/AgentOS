@@ -94,3 +94,34 @@ The hosting/preview provider remains undecided. Vercel is only a candidate and m
 ## Approved MVP technology direction
 
 The owner approved Cloudflare as the technical foundation to pursue for the first MVP. The proposed stack is React + Vite + TypeScript, Hono on Cloudflare Workers, Cloudflare Workflows for durable orchestration, D1 for relational persistence, Better Auth subject to compatibility validation, and R2 only if needed. Model access must use a provider-neutral adapter. See [technology-stack.md](technology-stack.md) for scope, €0 constraints, and validation gates.
+
+
+## Model-provider credentials and BYOK direction
+
+The owner prefers a Bring Your Own Key (BYOK) model: each AgentOS user supplies their own model-provider API credentials and is billed directly by that provider for model usage. BetterLabs should not centrally purchase model API usage and invoice users for individual model calls as the default MVP billing model.
+
+Security and product requirements for BYOK:
+- Support provider-neutral model adapters so users can connect supported providers independently.
+- Store provider credentials only in a server-side secret/connection manager, encrypted at rest; never expose keys to browser code, agent prompts, logs, analytics, or repository files.
+- Scope credentials to the owning user/workspace and apply an explicit workspace policy for which members and agents may use each connection.
+- Agent runs receive narrowly scoped internal authorization to invoke an approved provider connection; agents do not receive or see the raw provider API key.
+- Show which provider connection will be used before execution, and expose usage estimates/usage information where the provider makes it available.
+- Provide disconnect, key replacement, and revocation controls. Handle missing, invalid, revoked, or quota-exhausted credentials without silently falling back to another user's key.
+- Explain clearly that provider API billing is separate from any AgentOS subscription or service fee. A consumer chat subscription does not necessarily include API credits.
+- Never promise zero model cost: BYOK moves provider billing to the user; it does not make model usage free.
+- The MVP must be able to run with mock/local model adapters when no provider key is configured, so development and demonstration do not require paid API calls.
+
+Internal agent-to-agent authorization remains separate from BYOK. AgentOS must enforce workspace/project/task-scoped permissions server-side and issue short-lived, least-privilege run credentials. Provider API keys are not project-access tokens.
+
+## Startup support concept (proposed; details open)
+
+The owner also proposed a startup-support offering for especially promising ideas submitted or developed through AgentOS. This is a product concept, not a confirmed funding commitment or an implemented program.
+
+A practical first version could offer non-financial support:
+- structured RoastMe evaluation of the idea, target users, problem, differentiation, feasibility, risks, and validation evidence;
+- a tailored MVP and validation roadmap;
+- pitch-deck/business-model feedback and milestone reviews;
+- optional mentoring or expert feedback, subject to available partners and capacity;
+- a showcase or application pathway for selected projects, with transparent selection criteria.
+
+Any future grants, investment, cloud credits, or other financial support would require a separately funded and approved program. AgentOS must not imply guaranteed funding or investment. Selection criteria, eligibility, support format, ownership/IP terms, and available budget remain undecided.
