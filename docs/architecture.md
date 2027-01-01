@@ -89,3 +89,8 @@ Consequential external actions remain behind explicit approval gates. AgentOS mu
 The owner approved a code-first development workflow: Figma for UI/UX design, GitHub as the authoritative source for application code, Claude as primary implementer, Copilot for regular QA, and DeepSeek for independent critical reviews. Grok Build may be used for bounded prototypes, but is not the canonical codebase. ZIP handoffs are not the normal development loop. Wix is not the primary application platform.
 
 The hosting/preview provider remains undecided. Vercel is only a candidate and must not be treated as selected. Validate framework fit, authentication, persistence, data region, security, export/backup, current free-tier terms, and ongoing costs before selecting production infrastructure. See [development-toolchain.md](development-toolchain.md) for the detailed workflow and constraints.
+
+
+## Approved MVP technology direction
+
+The owner approved Cloudflare as the technical foundation to pursue for the first MVP. The proposed stack is React + Vite + TypeScript, Hono on Cloudflare Workers, Cloudflare Workflows for durable orchestration, D1 for relational persistence, Better Auth subject to compatibility validation, and R2 only if needed. Model access must use a provider-neutral adapter. See [technology-stack.md](technology-stack.md) for scope, €0 constraints, and validation gates.
