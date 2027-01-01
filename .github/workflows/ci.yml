@@ -12,14 +12,15 @@ on:
 jobs:
   bootstrap-lockfile:
     name: Generate and commit npm lockfile
-    if: github.event_name == 'push' && github.ref == 'refs/heads/chore/npm-lockfile-ci'
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - name: Check out repository
+      - name: Check out pull request branch
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.ref }}
           persist-credentials: true
 
       - name: Set up Node.js
@@ -30,14 +31,16 @@ jobs:
       - name: Generate lockfile with npm
         run: npm install --package-lock-only --ignore-scripts
 
-      - name: Commit lockfile
+      - name: Commit lockfile to pull request branch
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           if [ -f package-lock.json ] && ! git diff --quiet -- package-lock.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add package-lock.json
             git commit -m "chore: add reproducible npm lockfile [skip ci]"
-            git push
+            git push origin "HEAD:$HEAD_REF"
           else
             echo "No package-lock.json change to commit."
           fi
@@ -54,7 +57,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'push' && github.ref_name || github.sha }}
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
