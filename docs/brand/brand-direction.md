@@ -1,6 +1,6 @@
 # BetterLabs & AgentHQ — Preliminary Brand Direction
 
-**Status:** Owner-approved as preliminary logo concepts on 2027-01-01. These are design proposals, not a declaration that AgentHQ replaces or renames the existing AgentOS project.
+**Status:** Owner-approved as preliminary logo concepts on 2027-01-01. AgentHQ is the sole project and product name; there is no second project or alternate project name. BetterLabs is the brand under which AgentHQ is presented.
 
 ## Shared palette
 
@@ -18,7 +18,7 @@
 - Accent: Steel Blue.
 - Wordmark: BetterLabs.
 - Proposed tagline: THINK. BUILD. IMPROVE.
-- Role: parent studio / umbrella brand.
+- Role: public brand / studio identity under which the AgentHQ project is presented.
 
 ## AgentHQ
 
@@ -26,7 +26,7 @@
 - Accent: Sage, with Steel Blue as a supporting color.
 - Wordmark: AgentHQ.
 - Proposed tagline: ONE HUB. MULTIPLE AGENTS.
-- Role: AI-agent workspace / product concept.
+- Role: the sole project and product — an AI-agent workspace.
 
 ## Typography direction
 
